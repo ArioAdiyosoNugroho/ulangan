@@ -65,6 +65,22 @@
     font-size: .95rem;
   }
 
+  .clock {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: rgba(255,255,255,0.03);
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.03);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .95rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+  }
+
+
   /* TABS */
   .tab-bar {
     display: flex;
@@ -350,6 +366,9 @@
 <header>
   <h1>📐 Pembahasan Lengkap Soal SAT</h1>
   <p>Matriks • Logika Matematika • Transformasi Geometri</p>
+  <div class="clock" aria-label="Jam sekarang" title="Waktu sekarang">
+    <span id="jam">--:--:--</span>
+  </div>
 </header>
 
 <div class="tab-bar">
@@ -358,6 +377,23 @@
   <button class="tab-btn" onclick="showTab('transformasi')">📍 Transformasi (31–40)</button>
   <button class="tab-btn" onclick="showTab('ringkasan')">📋 Ringkasan Rumus</button>
 </div>
+
+<script>
+  (function() {
+    function pad(n){ return n.toString().padStart(2,'0'); }
+    function updateClock(){
+      var el = document.getElementById('jam');
+      if(!el) return;
+      var now = new Date();
+      var h = pad(now.getHours());
+      var m = pad(now.getMinutes());
+      var s = pad(now.getSeconds());
+      el.textContent = h + ':' + m + ':' + s;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  })();
+</script>
 
 <!-- ======================== MATRIKS ======================== -->
 <div class="section active" id="tab-matriks">
