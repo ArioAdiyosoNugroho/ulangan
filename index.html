@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pembahasan Lengkap Soal SAT</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0f0f14;
+    --surface: #181824;
+    --surface2: #1e1e2e;
+    --border: #2a2a40;
+    --accent1: #7c6af7;
+    --accent2: #f76a8a;
+    --accent3: #6af7c8;
+    --accent4: #f7c86a;
+    --text: #e8e8f0;
+    --text2: #9090b0;
+    --correct: #4ade80;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #1a1030 0%, #0f1a30 50%, #1a1a10 100%);
+    padding: 36px 24px 28px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px; right: -60px;
+    height: 200px;
+    background: radial-gradient(ellipse at 30% 50%, rgba(124,106,247,.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(106,247,200,.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  header h1 {
+    font-size: clamp(1.5rem, 5vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #a78bfa, #6af7c8, #f76a8a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+  }
+  header p {
+    color: var(--text2);
+    margin-top: 8px;
+    font-size: .95rem;
+  }
+
+  /* TABS */
+  .tab-bar {
+    display: flex;
+    gap: 0;
+    padding: 16px 16px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--text2);
+    font-family: 'Outfit', sans-serif;
+    font-size: .85rem;
+    font-weight: 600;
+    padding: 10px 18px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all .2s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--accent1);
+    border-bottom-color: var(--accent1);
+  }
+
+  /* CONTENT */
+  .section { display: none; padding: 20px 16px 40px; max-width: 860px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* SOAL CARD */
+  .soal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .soal-card:hover { border-color: var(--accent1); }
+
+  .soal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .soal-num {
+    background: linear-gradient(135deg, var(--accent1), #a78bfa);
+    color: #fff;
+    font-weight: 700;
+    font-size: .8rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+  .soal-title {
+    flex: 1;
+    font-weight: 600;
+    font-size: .92rem;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .chevron {
+    width: 20px;
+    height: 20px;
+    color: var(--text2);
+    transition: transform .3s;
+    flex-shrink: 0;
+  }
+  .soal-card.open .chevron { transform: rotate(180deg); }
+
+  .soal-body {
+    display: none;
+    padding: 0 18px 18px;
+    border-top: 1px solid var(--border);
+  }
+  .soal-card.open .soal-body { display: block; }
+
+  /* SOAL BOX */
+  .soal-box {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent4);
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin: 14px 0 10px;
+    font-size: .9rem;
+    color: #ddd;
+    line-height: 1.6;
+  }
+
+  /* STEP */
+  .step-label {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin: 14px 0 6px;
+  }
+  .step-box {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: .9rem;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .step-box.highlight {
+    border-left: 3px solid var(--accent3);
+  }
+
+  /* FORMULA */
+  .formula {
+    background: #12122a;
+    border: 1px solid #2a2a50;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .88rem;
+    color: #b8d4ff;
+    margin: 8px 0;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  /* ANSWER */
+  .answer-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(74,222,128,.08);
+    border: 1px solid rgba(74,222,128,.25);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 10px;
+  }
+  .answer-icon { font-size: 1.1rem; }
+  .answer-text {
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--correct);
+  }
+
+  /* MATRIX VISUAL */
+  .matrix {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    margin: 4px 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .9rem;
+  }
+  .matrix-bracket {
+    font-size: 2.2rem;
+    line-height: 1;
+    color: #a78bfa;
+    font-weight: 300;
+    padding: 0 2px;
+  }
+  .matrix-grid {
+    display: grid;
+    gap: 4px 12px;
+    padding: 4px 0;
+  }
+  .matrix-grid span {
+    text-align: center;
+    color: #e8e8f0;
+  }
+  .matrix-wrap {
+    text-align: center;
+    padding: 10px 0;
+    overflow-x: auto;
+  }
+
+  /* LOGIC TABLE */
+  .logic-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .85rem;
+    margin: 10px 0;
+  }
+  .logic-table th {
+    background: var(--accent1);
+    color: #fff;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .logic-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  .logic-table tr:nth-child(even) td { background: rgba(255,255,255,.03); }
+
+  /* TIPS */
+  .tip-box {
+    background: rgba(247,200,106,.07);
+    border: 1px solid rgba(247,200,106,.25);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 10px 0 0;
+    font-size: .87rem;
+    color: #f7c86a;
+  }
+  .tip-box strong { font-weight: 700; }
+
+  /* COORD VISUAL */
+  .coord-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0;
+    font-size: .9rem;
+  }
+  .coord-orig { color: var(--accent4); font-family: 'JetBrains Mono', monospace; }
+  .coord-arrow { color: var(--text2); }
+  .coord-new { color: var(--accent3); font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+
+  /* SUMMARY CARD */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .summary-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .summary-item h4 {
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--accent1);
+    margin-bottom: 8px;
+  }
+  .summary-item .formula { font-size: .8rem; margin: 4px 0; }
+
+  h2.section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2.section-title span.badge {
+    background: var(--accent1);
+    color: #fff;
+    font-size: .7rem;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: 700;
+  }
+
+  .sub-step { padding-left: 12px; border-left: 2px solid var(--border); margin: 6px 0; font-size: .88rem; }
+  .red { color: var(--accent2); }
+  .green { color: var(--accent3); }
+  .yellow { color: var(--accent4); }
+  .purple { color: #a78bfa; }
+  b.key { background: rgba(124,106,247,.15); padding: 1px 6px; border-radius: 4px; color: #c4b5fd; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📐 Pembahasan Lengkap Soal SAT</h1>
+  <p>Matriks • Logika Matematika • Transformasi Geometri</p>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('matriks')">🔢 Matriks (1–15)</button>
+  <button class="tab-btn" onclick="showTab('logika')">🧠 Logika (16–30)</button>
+  <button class="tab-btn" onclick="showTab('transformasi')">📍 Transformasi (31–40)</button>
+  <button class="tab-btn" onclick="showTab('ringkasan')">📋 Ringkasan Rumus</button>
+</div>
+
+<!-- ======================== MATRIKS ======================== -->
+<div class="section active" id="tab-matriks">
+<h2 class="section-title">🔢 Matriks <span class="badge">Soal 1–15</span></h2>
+
+<!-- SOAL 1 -->
+<div class="soal-card open">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 1</span>
+    <span class="soal-title">Membaca Elemen Matriks — Jumlah Material Baja untuk Ring</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 <b>Soal:</b> Matriks K mencatat kebutuhan bahan baku. Baris = jenis produk (Baut, Mur, Ring), Kolom = jenis material (Besi, Baja).<br>
+    K = [10, 5 | 8, 12 | 15, 10]. Jumlah material Baja untuk Ring adalah...</div>
+    <div class="step-label">📌 Langkah 1 — Susun Matriks</div>
+    <div class="step-box">
+      Baca soal: <b>baris = produk, kolom = material</b><br>
+      <div class="matrix-wrap">
+        <div class="matrix">
+          <span class="matrix-bracket">[</span>
+          <div class="matrix-grid" style="grid-template-columns: repeat(2,1fr)">
+            <span>10</span><span class="yellow">5</span>
+            <span>8</span><span>12</span>
+            <span>15</span><span class="green">10</span>
+          </div>
+          <span class="matrix-bracket">]</span>
+        </div>
+        &nbsp;<span style="color:var(--text2); font-size:.85rem;">← Baris 1=Baut, Baris 2=Mur, Baris 3=Ring<br>&nbsp;&nbsp;&nbsp;&nbsp;Kolom 1=Besi, Kolom 2=Baja</span>
+      </div>
+    </div>
+    <div class="step-label">📌 Langkah 2 — Cari Elemen yang Diminta</div>
+    <div class="step-box highlight">
+      Kita butuh: <b class="key">Ring (baris 3)</b> + <b class="key">Baja (kolom 2)</b><br>
+      → Elemen k<sub>32</sub> = baris ke-3, kolom ke-2 = <span class="green"><b>10</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: 10 (elemen k₃₂)</span></div>
+    <div class="tip-box"><strong>💡 Tips:</strong> Notasi k<sub>ij</sub> → i = nomor baris, j = nomor kolom. Hitung dari atas ke bawah, kiri ke kanan.</div>
+  </div>
+</div>
+
+<!-- SOAL 2 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 2</span>
+    <span class="soal-title">Membaca Elemen s₂₁ — Stok Toko Komputer</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Cabang A: 10 laptop, 5 printer. Cabang B: 9 laptop, 10 printer. Baris = cabang, kolom = jenis barang. Elemen s₂₁ menyatakan...</div>
+    <div class="step-label">📌 Susun Matriks</div>
+    <div class="step-box">
+      <div class="matrix-wrap">
+        <span style="color:var(--text2)">S = </span>
+        <div class="matrix">
+          <span class="matrix-bracket">[</span>
+          <div class="matrix-grid" style="grid-template-columns: repeat(2,1fr)">
+            <span>10</span><span>5</span>
+            <span class="yellow">9</span><span>10</span>
+          </div>
+          <span class="matrix-bracket">]</span>
+        </div>
+        &nbsp;<span style="color:var(--text2); font-size:.85rem;">← Baris 1=Cabang A, Baris 2=Cabang B<br>&nbsp;&nbsp;&nbsp;&nbsp;Kolom 1=Laptop, Kolom 2=Printer</span>
+      </div>
+    </div>
+    <div class="step-label">📌 Cari s₂₁</div>
+    <div class="step-box highlight">
+      s₂₁ = baris 2 (Cabang B), kolom 1 (Laptop) = <span class="yellow"><b>9</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: s₂₁ = 9, artinya Cabang B memiliki 9 laptop</span></div>
+  </div>
+</div>
+
+<!-- SOAL 3 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 3</span>
+    <span class="soal-title">Jenis Matriks — Jadwal Perawatan Mesin</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Matriks J = [1,3,2 | 0,1,3 | 0,0,1]. Termasuk jenis matriks apa?</div>
+    <div class="step-label">📌 Perhatikan Polanya</div>
+    <div class="step-box">
+      <div class="matrix-wrap">
+        <div class="matrix">
+          <span class="matrix-bracket">[</span>
+          <div class="matrix-grid" style="grid-template-columns: repeat(3,1fr)">
+            <span class="green">1</span><span>3</span><span>2</span>
+            <span class="red">0</span><span class="green">1</span><span>3</span>
+            <span class="red">0</span><span class="red">0</span><span class="green">1</span>
+          </div>
+          <span class="matrix-bracket">]</span>
+        </div>
+      </div>
+      <span class="green">■ Hijau</span> = diagonal utama (semua = 1)<br>
+      <span class="red">■ Merah</span> = elemen di bawah diagonal (semua = 0)<br>
+      Elemen di <b>atas</b> diagonal → bebas (ada yang ≠ 0)
+    </div>
+    <div class="step-label">📌 Kesimpulan</div>
+    <div class="step-box highlight">Semua elemen di <b>bawah</b> diagonal utama = 0 → ini ciri khas <b>Matriks Segitiga Atas</b></div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: Matriks Segitiga Atas (Upper Triangular Matrix)</span></div>
+    <div class="tip-box"><strong>💡 Ingat:</strong> Segitiga Atas = bawah diagonal = 0. Segitiga Bawah = atas diagonal = 0. Diagonal = hanya diagonal ≠ 0.</div>
+  </div>
+</div>
+
+<!-- SOAL 4 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 4</span>
+    <span class="soal-title">Kesamaan Matriks — Nilai x dan y</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 A = [2x, 1 | 5, 4 | 1, 0] dan B = [40, 1 | 5, 4 | y, 0]. Jika A = B, cari x dan y.</div>
+    <div class="step-label">📌 Aturan Kesamaan Matriks</div>
+    <div class="step-box">Dua matriks sama (<b>A = B</b>) jika setiap elemen di posisi yang sama bernilai sama:<br>
+    aᵢⱼ = bᵢⱼ untuk semua i dan j</div>
+    <div class="step-label">📌 Samakan Elemen Per Posisi</div>
+    <div class="step-box highlight">
+      Baris 1, Kolom 1: &nbsp;<b>2x = 40</b> → x = 40/2 = <span class="green"><b>20</b></span><br>
+      Baris 3, Kolom 1: &nbsp;<b>1 = y</b> → y = <span class="green"><b>1</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: x = 20, y = 1</span></div>
+  </div>
+</div>
+
+<!-- SOAL 5 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 5</span>
+    <span class="soal-title">Operasi Matriks — Transpose</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Pengembang ingin mengubah tampilan: "Mata Pelajaran" jadi baris, "Nama Siswa" jadi kolom. Operasi apa?</div>
+    <div class="step-label">📌 Analisis</div>
+    <div class="step-box">
+      Sebelum: baris = Nama Siswa, kolom = Mata Pelajaran<br>
+      Sesudah: baris = Mata Pelajaran, kolom = Nama Siswa<br><br>
+      Ini berarti <b>baris dan kolom saling ditukar</b>.
+    </div>
+    <div class="step-label">📌 Contoh Visual</div>
+    <div class="step-box highlight">
+      <div class="matrix-wrap" style="display:flex; align-items:center; gap:20px; justify-content:center; flex-wrap:wrap">
+        <div>
+          <div style="font-size:.75rem; color:var(--text2); text-align:center; margin-bottom:4px">Matriks A (2×3)</div>
+          <div class="matrix">
+            <span class="matrix-bracket">[</span>
+            <div class="matrix-grid" style="grid-template-columns: repeat(3,1fr)">
+              <span>a</span><span>b</span><span>c</span>
+              <span>d</span><span>e</span><span>f</span>
+            </div>
+            <span class="matrix-bracket">]</span>
+          </div>
+        </div>
+        <span style="font-size:1.5rem; color:var(--accent1)">→ Aᵀ →</span>
+        <div>
+          <div style="font-size:.75rem; color:var(--text2); text-align:center; margin-bottom:4px">Transpose Aᵀ (3×2)</div>
+          <div class="matrix">
+            <span class="matrix-bracket">[</span>
+            <div class="matrix-grid" style="grid-template-columns: repeat(2,1fr)">
+              <span>a</span><span>d</span>
+              <span>b</span><span>e</span>
+              <span>c</span><span>f</span>
+            </div>
+            <span class="matrix-bracket">]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: Transpose Matriks (Aᵀ)</span></div>
+  </div>
+</div>
+
+<!-- SOAL 6 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 6</span>
+    <span class="soal-title">Penjumlahan Matriks — Produksi Bersih (Netto)</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 S1 = [100 | 250], S2 = [100 | 120]. Terdapat 5 baut reject pada masing-masing jenis di setiap shift. Cari matriks produksi bersih!</div>
+    <div class="step-label">📌 Langkah 1 — Jumlahkan S1 + S2</div>
+    <div class="step-box">
+      <div class="matrix-wrap" style="display:flex; align-items:center; gap:12px; justify-content:center; flex-wrap:wrap">
+        <div class="matrix"><span class="matrix-bracket">[</span><div class="matrix-grid" style="grid-template-columns:1fr"><span>100</span><span>250</span></div><span class="matrix-bracket">]</span></div>
+        <span style="font-size:1.3rem">+</span>
+        <div class="matrix"><span class="matrix-bracket">[</span><div class="matrix-grid" style="grid-template-columns:1fr"><span>100</span><span>120</span></div><span class="matrix-bracket">]</span></div>
+        <span style="font-size:1.3rem">=</span>
+        <div class="matrix"><span class="matrix-bracket">[</span><div class="matrix-grid" style="grid-template-columns:1fr"><span class="yellow">200</span><span class="yellow">370</span></div><span class="matrix-bracket">]</span></div>
+      </div>
+    </div>
+    <div class="step-label">📌 Langkah 2 — Kurangi Total Reject</div>
+    <div class="step-box">
+      Reject per jenis = 5 (per shift) × 2 shift = <b>10</b><br>
+      <div class="matrix-wrap" style="display:flex; align-items:center; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:8px">
+        <div class="matrix"><span class="matrix-bracket">[</span><div class="matrix-grid" style="grid-template-columns:1fr"><span>200</span><span>370</span></div><span class="matrix-bracket">]</span></div>
+        <span style="font-size:1.3rem">−</span>
+        <div class="matrix"><span class="matrix-bracket">[</span><div class="matrix-grid" style="grid-template-columns:1fr"><span>10</span><span>10</span></div><span class="matrix-bracket">]</span></div>
+        <span style="font-size:1.3rem">=</span>
+        <div class="matrix"><span class="matrix-bracket">[</span><div class="matrix-grid" style="grid-template-columns:1fr"><span class="green">190</span><span class="green">360</span></div><span class="matrix-bracket">]</span></div>
+      </div>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: Matriks netto = [190 | 360]</span></div>
+  </div>
+</div>
+
+<!-- SOAL 7 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 7</span>
+    <span class="soal-title">Syarat Pengurangan Matriks</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Syarat mutlak agar dua matriks dapat dikurangkan adalah...</div>
+    <div class="step-box">
+      Pengurangan matriks bekerja elemen per elemen.<br>
+      Agar bisa dikurangkan, posisi elemen harus bersesuaian → <b>jumlah baris dan kolom harus sama</b>.<br><br>
+      Contoh yang BISA dikurangi: A (2×3) − B (2×3) ✅<br>
+      Contoh yang TIDAK BISA: A (2×3) − B (3×2) ❌
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: Kedua matriks harus memiliki ordo yang sama (m×n = m×n)</span></div>
+  </div>
+</div>
+
+<!-- SOAL 8 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 8</span>
+    <span class="soal-title">Operasi Matriks — P = A – B + C</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 C = [1,1 | 2,1 | 3,1 | 4,...]. Jika P = A – B + C, maka P adalah... <em>(soal tidak menyertakan A dan B secara lengkap)</em></div>
+    <div class="step-label">📌 Konsep Penting</div>
+    <div class="step-box">
+      Operasi penjumlahan/pengurangan matriks dilakukan <b>elemen per elemen</b>:<br><br>
+      <div class="formula">P[i][j] = A[i][j] – B[i][j] + C[i][j]</div>
+      Syarat: A, B, C harus berordo sama.
+    </div>
+    <div class="answer-box"><span class="answer-icon">💡</span><span class="answer-text">Kunci: Hitung tiap elemen: pᵢⱼ = aᵢⱼ – bᵢⱼ + cᵢⱼ</span></div>
+  </div>
+</div>
+
+<!-- SOAL 9 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 9</span>
+    <span class="soal-title">Ordo Hasil Perkalian Matriks</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 P berordo 2×3, Q berordo 3×4. Ordo P×Q adalah?</div>
+    <div class="step-label">📌 Rumus Ordo Perkalian</div>
+    <div class="step-box">
+      <div class="formula">P (m × n)  ×  Q (n × p)  =  Hasil (m × p)</div>
+      Syarat perkalian: kolom P = baris Q (nilai n harus sama!)
+    </div>
+    <div class="step-label">📌 Terapkan ke Soal</div>
+    <div class="step-box highlight">
+      P = <span class="yellow">2</span> × <span class="red">3</span> &nbsp;|&nbsp; Q = <span class="red">3</span> × <span class="yellow">4</span><br>
+      Kolom P (<span class="red">3</span>) = Baris Q (<span class="red">3</span>) ✅ → bisa dikalikan<br>
+      Ordo hasil = <span class="green"><b>2 × 4</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: Ordo P×Q = 2×4</span></div>
+    <div class="tip-box"><strong>💡 Trik mudah:</strong> Tulis ordonya berderetan: (2×<s>3</s>)(s>3</s>×4) → coret yang tengah → sisa 2×4</div>
+  </div>
+</div>
+
+<!-- SOAL 10 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 10</span>
+    <span class="soal-title">Perkalian Matriks A×B</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 A = [1 | 2] (2×1) dan B = [4, 3] (1×2). Hitung A × B.</div>
+    <div class="step-label">📌 Cara Perkalian Matriks</div>
+    <div class="step-box">
+      Elemen hasil cᵢⱼ = jumlah perkalian elemen baris i A dengan kolom j B
+      <div class="formula">c[i][j] = Σ a[i][k] × b[k][j]</div>
+    </div>
+    <div class="step-label">📌 Hitung Detail</div>
+    <div class="step-box highlight">
+      A (2×1) × B (1×2) → hasil (2×2)<br><br>
+      c₁₁ = 1×4 = <span class="green">4</span> &nbsp;|&nbsp; c₁₂ = 1×3 = <span class="green">3</span><br>
+      c₂₁ = 2×4 = <span class="green">8</span> &nbsp;|&nbsp; c₂₂ = 2×3 = <span class="green">6</span><br><br>
+      <div class="matrix-wrap">
+        <span>A × B = </span>
+        <div class="matrix">
+          <span class="matrix-bracket">[</span>
+          <div class="matrix-grid" style="grid-template-columns:repeat(2,1fr)">
+            <span class="green">4</span><span class="green">3</span>
+            <span class="green">8</span><span class="green">6</span>
+          </div>
+          <span class="matrix-bracket">]</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: A×B = [4,3 | 8,6]</span></div>
+  </div>
+</div>
+
+<!-- SOAL 11 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 11</span>
+    <span class="soal-title">Determinan Matriks 2×2</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 A = [-2, 3 | 3, -5]. Hitung det(A).</div>
+    <div class="step-label">📌 Rumus Determinan 2×2</div>
+    <div class="step-box">
+      <div class="formula">det(A) = ad – bc
+
+Untuk A = [a, b | c, d]:
+det = (a × d) – (b × c)</div>
+    </div>
+    <div class="step-label">📌 Hitung</div>
+    <div class="step-box highlight">
+      a = -2, b = 3, c = 3, d = -5<br><br>
+      det(A) = (-2 × -5) – (3 × 3)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = 10 – 9<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = <span class="green"><b>1</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: det(A) = 1</span></div>
+    <div class="tip-box"><strong>💡 Ingat:</strong> ad = kali diagonal turun (kiri atas ke kanan bawah). bc = kali diagonal naik (kanan atas ke kiri bawah). Hasilnya ad MINUS bc.</div>
+  </div>
+</div>
+
+<!-- SOAL 12 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 12</span>
+    <span class="soal-title">Determinan dari A = 3B – C</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 B = [3,1 | 2,-1]. A = 3B – C. (C tidak lengkap di soal asli). Hitung det(A).</div>
+    <div class="step-label">📌 Langkah — Hitung 3B terlebih dahulu</div>
+    <div class="step-box">
+      <div class="formula">3B = 3 × [3, 1 | 2, -1] = [9, 3 | 6, -3]</div>
+      Perkalian skalar: setiap elemen dikalikan 3.
+    </div>
+    <div class="step-label">📌 Kemudian A = 3B – C</div>
+    <div class="step-box highlight">
+      Setelah dapat matriks A (kurangi elemen C), hitung:<br><br>
+      <div class="formula">det(A) = (a×d) – (b×c)</div>
+      Gunakan nilai elemen A yang sudah didapat.
+    </div>
+    <div class="answer-box"><span class="answer-icon">💡</span><span class="answer-text">Kunci: Hitung 3B dulu → kurangi C → baru hitung determinannya</span></div>
+  </div>
+</div>
+
+<!-- SOAL 13 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 13</span>
+    <span class="soal-title">Invers Matriks 2×2</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Cari invers matriks M = [3,4 | 2,3].</div>
+    <div class="step-label">📌 Rumus Invers 2×2</div>
+    <div class="step-box">
+      <div class="formula">Jika A = [a, b | c, d], maka:
+
+A⁻¹ = (1/det) × [d, -b | -c, a]
+
+Langkah:
+1. Hitung det = ad – bc
+2. Tukar posisi a dan d
+3. Negatifkan b dan c
+4. Bagi semua dengan det</div>
+    </div>
+    <div class="step-label">📌 Hitung Step by Step</div>
+    <div class="step-box highlight">
+      <b>Langkah 1 — Det:</b><br>
+      det = (3×3) – (4×2) = 9 – 8 = <span class="yellow">1</span><br><br>
+      <b>Langkah 2 — Ubah matriks:</b><br>
+      Tukar a↔d: [3,4 | 2,3] → d=3 ke pojok kiri atas, a=3 ke pojok kanan bawah<br>
+      Negatifkan b dan c: -4 dan -2<br><br>
+      <b>Langkah 3 — Bagi dengan det (=1):</b><br>
+      <div class="matrix-wrap">
+        <span>M⁻¹ = 1/1 × </span>
+        <div class="matrix">
+          <span class="matrix-bracket">[</span>
+          <div class="matrix-grid" style="grid-template-columns:repeat(2,1fr)">
+            <span class="green">3</span><span class="red">-4</span>
+            <span class="red">-2</span><span class="green">3</span>
+          </div>
+          <span class="matrix-bracket">]</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: M⁻¹ = [3,-4 | -2,3]</span></div>
+  </div>
+</div>
+
+<!-- SOAL 14 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 14</span>
+    <span class="soal-title">Determinan Sistem Persamaan</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Sistem: 3x + 2y = -1 dan 3x + 3y = 3. Hitung determinan sistem tersebut.</div>
+    <div class="step-label">📌 Langkah — Susun Matriks Koefisien</div>
+    <div class="step-box">
+      Ambil koefisien x dan y dari setiap persamaan:<br>
+      <div class="matrix-wrap">
+        <div class="matrix">
+          <span class="matrix-bracket">[</span>
+          <div class="matrix-grid" style="grid-template-columns:repeat(2,1fr)">
+            <span>3</span><span>2</span>
+            <span>3</span><span>3</span>
+          </div>
+          <span class="matrix-bracket">]</span>
+        </div>
+      </div>
+    </div>
+    <div class="step-label">📌 Hitung Determinan</div>
+    <div class="step-box highlight">
+      det = (3×3) – (2×3) = 9 – 6 = <span class="green"><b>3</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: Determinan = 3</span></div>
+  </div>
+</div>
+
+<!-- SOAL 15 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 15</span>
+    <span class="soal-title">Persamaan Matriks SPL</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Sistem: -3x – 4y = 18 dan 5x + y = 7. Tulis dalam bentuk persamaan matriks!</div>
+    <div class="step-label">📌 Bentuk Umum SPL → Matriks</div>
+    <div class="step-box">
+      <div class="formula">Ax = b
+
+[koefisien] × [variabel] = [konstanta]</div>
+    </div>
+    <div class="step-label">📌 Terapkan</div>
+    <div class="step-box highlight">
+      <div class="matrix-wrap" style="display:flex; align-items:center; gap:8px; justify-content:center; flex-wrap:wrap">
+        <div class="matrix">
+          <span class="matrix-bracket">[</span>
+          <div class="matrix-grid" style="grid-template-columns:repeat(2,1fr)">
+            <span>-3</span><span>-4</span>
+            <span>5</span><span>1</span>
+          </div>
+          <span class="matrix-bracket">]</span>
+        </div>
+        <span style="font-size:1.3rem">×</span>
+        <div class="matrix">
+          <span class="matrix-bracket">[</span>
+          <div class="matrix-grid" style="grid-template-columns:1fr">
+            <span>x</span><span>y</span>
+          </div>
+          <span class="matrix-bracket">]</span>
+        </div>
+        <span style="font-size:1.3rem">=</span>
+        <div class="matrix">
+          <span class="matrix-bracket">[</span>
+          <div class="matrix-grid" style="grid-template-columns:1fr">
+            <span>18</span><span>7</span>
+          </div>
+          <span class="matrix-bracket">]</span>
+        </div>
+      </div>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: [-3,-4 | 5,1] × [x | y] = [18 | 7]</span></div>
+  </div>
+</div>
+
+</div><!-- end matriks -->
+
+<!-- ======================== LOGIKA ======================== -->
+<div class="section" id="tab-logika">
+<h2 class="section-title">🧠 Logika Matematika <span class="badge">Soal 16–30</span></h2>
+
+<!-- Tabel referensi cepat -->
+<div style="background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:18px">
+  <div style="font-size:.75rem; font-weight:700; letter-spacing:1px; color:var(--text2); margin-bottom:10px">📌 TABEL REFERENSI CEPAT — TURUNAN IMPLIKASI p → q</div>
+  <table class="logic-table">
+    <tr><th>Nama</th><th>Bentuk</th><th>Contoh (p=hujan, q=basah)</th></tr>
+    <tr><td>Implikasi</td><td>p → q</td><td>Jika hujan maka basah</td></tr>
+    <tr><td>Konvers</td><td>q → p</td><td>Jika basah maka hujan</td></tr>
+    <tr><td>Invers</td><td>~p → ~q</td><td>Jika tidak hujan maka tidak basah</td></tr>
+    <tr><td>Kontraposisi</td><td>~q → ~p</td><td>Jika tidak basah maka tidak hujan</td></tr>
+    <tr><td>Negasi implikasi</td><td>p ∧ ~q</td><td>Hujan DAN tidak basah</td></tr>
+  </table>
+  <div style="font-size:.8rem; color:var(--accent3); margin-top:8px">⭐ Implikasi EKUIVALEN dengan Kontraposisinya. Konvers EKUIVALEN dengan Invers.</div>
+</div>
+
+<!-- Soal 16 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 16</span>
+    <span class="soal-title">Pengertian "Pernyataan" dalam Logika</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Di antara kalimat berikut, manakah yang merupakan "pernyataan"?</div>
+    <div class="step-box">
+      <b>Pernyataan</b> = kalimat yang memiliki nilai kebenaran (<b>benar</b> atau <b>salah</b>), tidak keduanya.<br><br>
+      <table class="logic-table">
+        <tr><th>Kalimat</th><th>Jenis</th><th>Alasan</th></tr>
+        <tr><td>"2 + 2 = 4"</td><td class="green">Pernyataan ✅</td><td>Bisa dinilai: BENAR</td></tr>
+        <tr><td>"Tutup pintu!"</td><td class="red">Bukan ❌</td><td>Kalimat perintah</td></tr>
+        <tr><td>"Apakah kamu baik-baik saja?"</td><td class="red">Bukan ❌</td><td>Kalimat tanya</td></tr>
+        <tr><td>"x + 5 = 10"</td><td class="red">Bukan ❌</td><td>Kalimat terbuka (ada variabel)</td></tr>
+      </table>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Kalimat yang dapat dinilai BENAR atau SALAH = Pernyataan</span></div>
+  </div>
+</div>
+
+<!-- Soal 17 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 17</span>
+    <span class="soal-title">Kalimat Terbuka — Mesin CNC</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 "Mesin CNC beroperasi pada kecepatan x rpm" → kalimat terbuka karena...</div>
+    <div class="step-box highlight">
+      <b>Kalimat Terbuka</b> = kalimat yang mengandung <b>variabel (peubah)</b> sehingga belum bisa ditentukan nilai kebenarannya.<br><br>
+      Pada kalimat ini: <span class="yellow"><b>x</b></span> = variabel yang belum diketahui nilainya.<br>
+      Jika x = 1000 → bisa jadi benar. Jika x = -5 → pasti salah.<br>
+      Karena belum ada nilai x → belum bisa dinilai benar/salah.
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Karena mengandung variabel "x" yang belum diketahui nilainya</span></div>
+  </div>
+</div>
+
+<!-- Soal 18 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 18</span>
+    <span class="soal-title">Biimplikasi (↔) — Sistem Keamanan Server</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 "Server tidak dapat diakses JIKA DAN HANYA JIKA pengguna tidak memasukkan username dan password yang benar."</div>
+    <div class="step-box">
+      Kata kunci: <span class="yellow"><b>"jika dan hanya jika"</b></span><br><br>
+      <table class="logic-table">
+        <tr><th>Kata Kunci</th><th>Jenis</th><th>Simbol</th></tr>
+        <tr><td>"jika ... maka ..."</td><td>Implikasi</td><td>p → q</td></tr>
+        <tr><td>"jika dan hanya jika"</td><td>Biimplikasi</td><td>p ↔ q</td></tr>
+        <tr><td>"... dan ..."</td><td>Konjungsi</td><td>p ∧ q</td></tr>
+        <tr><td>"... atau ..."</td><td>Disjungsi</td><td>p ∨ q</td></tr>
+      </table>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: Biimplikasi (p ↔ q)</span></div>
+  </div>
+</div>
+
+<!-- Soal 19 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 19</span>
+    <span class="soal-title">Implikasi — Kode Program & Memori</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 "Jika kode program kurang efisien, MAKA penggunaan memori tinggi."</div>
+    <div class="step-box highlight">
+      Kata kunci: <span class="yellow"><b>"jika ... maka ..."</b></span><br><br>
+      p = "kode program kurang efisien"<br>
+      q = "penggunaan memori tinggi"<br>
+      Bentuk: <b>p → q</b>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: Implikasi (p → q)</span></div>
+  </div>
+</div>
+
+<!-- Soal 20 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 20</span>
+    <span class="soal-title">Negasi Pernyataan Berkuantor "Semua"</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Negasi dari: "Semua siswa RPL mahir coding DAN desain grafis"</div>
+    <div class="step-label">📌 Dua Aturan yang Dipakai</div>
+    <div class="step-box">
+      <b>Aturan 1 — Negasi Kuantor:</b><br>
+      &nbsp;&nbsp;~(Semua P) = "Ada/Beberapa yang bukan P"<br>
+      &nbsp;&nbsp;~(Ada P) = "Semua bukan P"<br><br>
+      <b>Aturan 2 — Hukum De Morgan:</b><br>
+      &nbsp;&nbsp;~(p ∧ q) = ~p ∨ ~q<br>
+      &nbsp;&nbsp;~(p ∨ q) = ~p ∧ ~q
+    </div>
+    <div class="step-label">📌 Terapkan</div>
+    <div class="step-box highlight">
+      Pernyataan: "Semua siswa RPL (mahir coding ∧ mahir desain grafis)"<br><br>
+      Negasi "Semua" → "Ada siswa yang..."<br>
+      Negasi "A ∧ B" → "~A ∨ ~B"<br><br>
+      Hasil: <span class="green"><b>"Ada siswa RPL yang tidak mahir coding ATAU tidak mahir desain grafis"</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: "Ada siswa RPL yang tidak mahir coding atau tidak mahir desain grafis"</span></div>
+  </div>
+</div>
+
+<!-- Soal 21 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 21</span>
+    <span class="soal-title">Negasi Implikasi</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Negasi dari: "Jika mata bor panas, maka hasil bubut tidak kasar"</div>
+    <div class="step-box">
+      <div class="formula">~(p → q)  =  p ∧ ~q</div>
+      Negasi implikasi = <b>anteseden TETAP</b> (tidak dinegasi) DAN konsekuen DINEGASI.<br>Sambungkan dengan <b>AND (∧)</b>, bukan OR.
+    </div>
+    <div class="step-label">📌 Terapkan</div>
+    <div class="step-box highlight">
+      p = "mata bor panas" → tetap: "mata bor panas"<br>
+      q = "hasil bubut tidak kasar" → negasi: "hasil bubut kasar"<br><br>
+      ~(p → q) = <span class="green"><b>"Mata bor panas DAN hasil bubut kasar"</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: "Mata bor panas dan hasil bubut kasar"</span></div>
+  </div>
+</div>
+
+<!-- Soal 22 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 22</span>
+    <span class="soal-title">Konvers — Mesin CNC & Presisi</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Konvers dari: "Jika mesin CNC dirawat, maka tingkat presisi meningkat"</div>
+    <div class="step-box">
+      <div class="formula">Implikasi: p → q
+Konvers:   q → p  (balik posisi p dan q)</div>
+    </div>
+    <div class="step-box highlight">
+      p = "mesin CNC dirawat"<br>
+      q = "tingkat presisi meningkat"<br><br>
+      Konvers (q → p) = <span class="green"><b>"Jika tingkat presisi meningkat, maka mesin CNC dirawat"</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: "Jika tingkat presisi meningkat, maka mesin CNC dirawat"</span></div>
+  </div>
+</div>
+
+<!-- Soal 23 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 23</span>
+    <span class="soal-title">Invers — Database & Aplikasi</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Invers dari: "Jika database penuh, maka aplikasi lambat"</div>
+    <div class="step-box">
+      <div class="formula">Implikasi: p → q
+Invers:    ~p → ~q  (negatifkan keduanya, posisi tetap)</div>
+    </div>
+    <div class="step-box highlight">
+      ~p = "database tidak penuh"<br>
+      ~q = "aplikasi tidak lambat"<br><br>
+      Invers = <span class="green"><b>"Jika database tidak penuh, maka aplikasi tidak lambat"</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: "Jika database tidak penuh, maka aplikasi tidak lambat"</span></div>
+  </div>
+</div>
+
+<!-- Soal 24 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 24</span>
+    <span class="soal-title">Kontraposisi — Benda Baja & Kecepatan Potong</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Kontraposisi dari: "Jika benda kerja berbahan baja, maka diperlukan kecepatan potong rendah"</div>
+    <div class="step-box">
+      <div class="formula">Implikasi:    p → q
+Kontraposisi: ~q → ~p  (balik DAN negatifkan keduanya)</div>
+    </div>
+    <div class="step-box highlight">
+      ~q = "tidak diperlukan kecepatan potong rendah"<br>
+      ~p = "benda kerja tidak berbahan baja"<br><br>
+      Kontraposisi = <span class="green"><b>"Jika tidak diperlukan kecepatan potong rendah, maka benda kerja tidak berbahan baja"</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: "Jika tidak diperlukan kecepatan potong rendah, maka benda kerja tidak berbahan baja"</span></div>
+    <div class="tip-box"><strong>💡 Ingat:</strong> Kontraposisi SELALU ekuivalen dengan implikasi aslinya. Konvers ekuivalen dengan Invers.</div>
+  </div>
+</div>
+
+<!-- Soal 25 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 25</span>
+    <span class="soal-title">Ekuivalensi Implikasi</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 "Jika koneksi internet stabil, maka update selesai tepat waktu" — ekuivalen dengan...?</div>
+    <div class="step-box highlight">
+      Implikasi <b>p → q</b> selalu ekuivalen dengan <b>kontraposisinya (~q → ~p)</b>.<br><br>
+      ~q = "update tidak selesai tepat waktu"<br>
+      ~p = "koneksi internet tidak stabil"<br><br>
+      Ekuivalen: <span class="green"><b>"Jika update tidak selesai tepat waktu, maka koneksi internet tidak stabil"</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: Kontraposisinya = "Jika update tidak selesai tepat waktu, maka koneksi tidak stabil"</span></div>
+  </div>
+</div>
+
+<!-- Soal 26 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 26</span>
+    <span class="soal-title">Modus Ponens — APD & Keselamatan Kerja</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 P1: Jika operator pakai APD → risiko berkurang. P2: Operator pakai APD. Kesimpulan (Modus Ponens)?</div>
+    <div class="step-box">
+      <div class="formula">Modus Ponens:
+P1: p → q
+P2: p
+∴  q           (kesimpulan = q)</div>
+    </div>
+    <div class="step-box highlight">
+      p = "operator pakai APD" → P2 menyatakan p BENAR<br>
+      q = "risiko kecelakaan berkurang"<br><br>
+      Kesimpulan = <span class="green"><b>"Risiko kecelakaan kerja berkurang"</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: "Risiko kecelakaan kerja berkurang"</span></div>
+  </div>
+</div>
+
+<!-- Soal 27 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 27</span>
+    <span class="soal-title">Silogisme — Algoritma, Output, Klien</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 P1: Jika algoritma benar → output tepat. P2: Jika output tepat → klien puas. Kesimpulan (Silogisme)?</div>
+    <div class="step-box">
+      <div class="formula">Silogisme Hipotetis:
+P1: p → q
+P2: q → r
+∴  p → r      (sambung dari p ke r)</div>
+    </div>
+    <div class="step-box highlight">
+      p = "algoritma benar", q = "output tepat", r = "klien puas"<br><br>
+      Kesimpulan = <span class="green"><b>"Jika algoritma benar, maka klien merasa puas"</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: "Jika algoritma benar, maka klien merasa puas"</span></div>
+    <div class="tip-box"><strong>💡 Trik:</strong> Silogisme = sambung rantai. p→q + q→r = p→r. Nilai q di tengah "hilang".</div>
+  </div>
+</div>
+
+<!-- Soal 28 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 28</span>
+    <span class="soal-title">Negasi "Beberapa" — Mesin Bubut</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Negasi dari: "Beberapa mesin bubut memerlukan perbaikan"</div>
+    <div class="step-box">
+      <table class="logic-table">
+        <tr><th>Pernyataan Asal</th><th>Negasinya</th></tr>
+        <tr><td>"Semua ... adalah P"</td><td>"Ada/Beberapa ... bukan P"</td></tr>
+        <tr><td>"Ada/Beberapa ... adalah P"</td><td>"Semua ... bukan P"</td></tr>
+      </table>
+    </div>
+    <div class="step-box highlight">
+      Asal: "Beberapa mesin bubut memerlukan perbaikan"<br>
+      Negasi "Beberapa P" → "Semua bukan P"<br><br>
+      Hasil: <span class="green"><b>"Semua mesin bubut tidak memerlukan perbaikan"</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: "Semua mesin bubut tidak memerlukan perbaikan"</span></div>
+  </div>
+</div>
+
+<!-- Soal 29 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 29</span>
+    <span class="soal-title">Modus Tollens (Disjunktif) — Pahat & Hasil Potongan</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Premis: "Pahat tidak tajam ATAU hasil potongan rapi." Ternyata hasil potongan tidak rapi. Kesimpulan?</div>
+    <div class="step-label">📌 Analisis</div>
+    <div class="step-box">
+      Premis berbentuk: ~p ∨ q (ini setara dengan p → q!)<br>
+      → "Pahat tidak tajam" = ~p<br>
+      → "Hasil potongan rapi" = q<br><br>
+      Fakta: "hasil potongan tidak rapi" = ~q
+    </div>
+    <div class="step-label">📌 Logika Disjungsi</div>
+    <div class="step-box highlight">
+      Jika ~p ∨ q benar, dan ~q benar, maka ~p harus benar.<br>
+      (Karena dalam OR, jika salah satu sisi salah → sisi lain harus benar)<br><br>
+      ~q = "hasil tidak rapi" benar → maka ~p = "pahat tidak tajam" harus benar<br><br>
+      Kesimpulan: <span class="green"><b>"Pahat tidak tajam"</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: "Pahat tidak tajam"</span></div>
+  </div>
+</div>
+
+<!-- Soal 30 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 30</span>
+    <span class="soal-title">Jenis Penarikan Kesimpulan — Hujan & Jalan Basah</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 P1: Jika hujan → jalan basah. P2: Jalan basah. Kesimpulan: Hari hujan. Jenis penarikan ini adalah?</div>
+    <div class="step-label">📌 Bandingkan dengan Aturan Baku</div>
+    <div class="step-box">
+      <table class="logic-table">
+        <tr><th>Nama</th><th>Pola</th><th>Valid?</th></tr>
+        <tr><td>Modus Ponens</td><td>P1: p→q, P2: p, ∴ q</td><td class="green">✅ Valid</td></tr>
+        <tr><td>Modus Tollens</td><td>P1: p→q, P2: ~q, ∴ ~p</td><td class="green">✅ Valid</td></tr>
+        <tr><td>Soal ini</td><td>P1: p→q, P2: q, ∴ p</td><td class="red">❌ Tidak Valid!</td></tr>
+      </table>
+    </div>
+    <div class="step-box highlight">
+      Pada soal: P2 = "jalan basah" = q (bukan p!)<br>
+      Ini bukan Modus Ponens (yang butuh P2 = p)<br>
+      Ini disebut <span class="red"><b>Fallacy of Affirming the Consequent</b></span><br>
+      = Kesalahan Penalaran / Penalaran yang tidak sah
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: Penarikan kesimpulan yang TIDAK VALID (Fallacy / Kesalahan Penalaran)</span></div>
+    <div class="tip-box"><strong>💡 Penjelasan:</strong> Jalan basah bisa disebabkan banyak hal (bukan cuma hujan, bisa habis disiram, dll). Jadi tidak bisa langsung disimpulkan "pasti hujan"!</div>
+  </div>
+</div>
+
+</div><!-- end logika -->
+
+<!-- ======================== TRANSFORMASI ======================== -->
+<div class="section" id="tab-transformasi">
+<h2 class="section-title">📍 Transformasi Geometri <span class="badge">Soal 31–40</span></h2>
+
+<!-- Tabel referensi -->
+<div style="background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:18px">
+  <div style="font-size:.75rem; font-weight:700; letter-spacing:1px; color:var(--text2); margin-bottom:10px">📌 TABEL REFERENSI CEPAT — TRANSFORMASI</div>
+  <table class="logic-table">
+    <tr><th>Transformasi</th><th>Rumus</th></tr>
+    <tr><td>Translasi T(a,b)</td><td>(x+a, y+b)</td></tr>
+    <tr><td>Refleksi sumbu X</td><td>(x, −y)</td></tr>
+    <tr><td>Refleksi sumbu Y</td><td>(−x, y)</td></tr>
+    <tr><td>Refleksi y = c</td><td>(x, 2c−y)</td></tr>
+    <tr><td>Refleksi x = c</td><td>(2c−x, y)</td></tr>
+    <tr><td>Refleksi y = x</td><td>(y, x)</td></tr>
+    <tr><td>Refleksi y = −x</td><td>(−y, −x)</td></tr>
+    <tr><td>Rotasi 90° CCW (O)</td><td>(−y, x)</td></tr>
+    <tr><td>Rotasi 90° CW (O)</td><td>(y, −x)</td></tr>
+    <tr><td>Rotasi 180° (O)</td><td>(−x, −y)</td></tr>
+    <tr><td>Rotasi 180° pusat P(a,b)</td><td>(2a−x, 2b−y)</td></tr>
+    <tr><td>Dilatasi pusat O, skala k</td><td>(kx, ky)</td></tr>
+    <tr><td>Dilatasi pusat P(a,b), skala k</td><td>(a+k(x−a), b+k(y−b))</td></tr>
+  </table>
+</div>
+
+<!-- Soal 31 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 31</span>
+    <span class="soal-title">Translasi — Titik A(6,5) oleh T(-2,4)</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Bayangan titik A(6,5) oleh translasi T = (-2, 4) adalah...</div>
+    <div class="step-label">📌 Rumus Translasi</div>
+    <div class="step-box"><div class="formula">A(x, y) + T(a, b) → A'(x+a, y+b)</div></div>
+    <div class="step-label">📌 Hitung</div>
+    <div class="step-box highlight">
+      x' = 6 + (-2) = <span class="green">4</span><br>
+      y' = 5 + 4 = <span class="green">9</span>
+      <div class="coord-line" style="margin-top:10px">
+        <span class="coord-orig">A(6, 5)</span>
+        <span class="coord-arrow">+ T(-2, 4) →</span>
+        <span class="coord-new">A'(4, 9)</span>
+      </div>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: A'(4, 9)</span></div>
+  </div>
+</div>
+
+<!-- Soal 32 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 32</span>
+    <span class="soal-title">Translasi Balik — Cari Titik Asal P</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 P'(7, -1) adalah bayangan P oleh T(3, 2). Cari koordinat P!</div>
+    <div class="step-label">📌 Balik Rumus Translasi</div>
+    <div class="step-box">
+      Jika P' = P + T, maka P = P' − T<br>
+      <div class="formula">x = x' – a = 7 – 3 = 4
+y = y' – b = -1 – 2 = -3</div>
+    </div>
+    <div class="step-box highlight">
+      <div class="coord-line">
+        <span class="coord-orig">P'(7, -1)</span>
+        <span class="coord-arrow">− T(3, 2) →</span>
+        <span class="coord-new">P(4, -3)</span>
+      </div>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: P(4, -3)</span></div>
+  </div>
+</div>
+
+<!-- Soal 33 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 33</span>
+    <span class="soal-title">Translasi Garis 2x - 3y + 8 = 0</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Garis 2x - 3y + 8 = 0 ditranslasikan oleh T(1, -2). Cari persamaan bayangannya!</div>
+    <div class="step-label">📌 Cara — Substitusi Balik</div>
+    <div class="step-box">
+      Jika titik (x', y') adalah bayangan (x, y) setelah translasi T(a,b), maka:<br>
+      x' = x + a → x = x' - a<br>
+      y' = y + b → y = y' - b<br><br>
+      Substitusikan ke persamaan asal.
+    </div>
+    <div class="step-label">📌 Hitung</div>
+    <div class="step-box highlight">
+      T = (1, -2), maka: x = x' - 1, y = y' - (-2) = y' + 2<br><br>
+      Substitusi ke 2x - 3y + 8 = 0:<br>
+      2(x'-1) - 3(y'+2) + 8 = 0<br>
+      2x' - 2 - 3y' - 6 + 8 = 0<br>
+      <span class="green"><b>2x' - 3y' + 0 = 0 → 2x - 3y = 0</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: 2x - 3y = 0</span></div>
+  </div>
+</div>
+
+<!-- Soal 34 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 34</span>
+    <span class="soal-title">Refleksi Terhadap Sumbu X</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Bayangan B(-2, 14) dicerminkan terhadap sumbu X adalah...</div>
+    <div class="step-box">
+      <div class="formula">Refleksi sumbu X: (x, y) → (x, −y)
+→ x tetap, y berubah tanda</div>
+    </div>
+    <div class="step-box highlight">
+      <div class="coord-line">
+        <span class="coord-orig">B(-2, 14)</span>
+        <span class="coord-arrow">refleksi sumbu X →</span>
+        <span class="coord-new">B'(-2, -14)</span>
+      </div>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: B'(-2, -14)</span></div>
+    <div class="tip-box"><strong>💡 Bayangkan:</strong> Sumbu X seperti cermin horizontal. Titik di atas (y positif) tercermin ke bawah (y negatif).</div>
+  </div>
+</div>
+
+<!-- Soal 35 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 35</span>
+    <span class="soal-title">Refleksi Terhadap Garis y = 2</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 C(9, -1) dicerminkan terhadap garis y = 2. Koordinat C'?</div>
+    <div class="step-box">
+      <div class="formula">Refleksi terhadap y = c: (x, y) → (x, 2c − y)</div>
+    </div>
+    <div class="step-label">📌 Hitung</div>
+    <div class="step-box highlight">
+      c = 2<br>
+      x' = 9 (tetap)<br>
+      y' = 2(2) − (−1) = 4 + 1 = <span class="green"><b>5</b></span>
+      <div class="coord-line" style="margin-top:10px">
+        <span class="coord-orig">C(9, -1)</span>
+        <span class="coord-arrow">→ garis y=2 →</span>
+        <span class="coord-new">C'(9, 5)</span>
+      </div>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: C'(9, 5)</span></div>
+    <div class="tip-box"><strong>💡 Cek:</strong> Jarak C ke garis y=2 → |2 − (−1)| = 3. Jarak C' ke garis y=2 → |5 − 2| = 3. ✅ Sama!</div>
+  </div>
+</div>
+
+<!-- Soal 36 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 36</span>
+    <span class="soal-title">Refleksi Terhadap Garis y = −x</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 Bayangan D(6, -2) oleh refleksi terhadap garis y = −x adalah...</div>
+    <div class="step-box">
+      <div class="formula">Refleksi y = −x: (x, y) → (−y, −x)
+→ tukar x dan y, lalu negatifkan keduanya</div>
+    </div>
+    <div class="step-box highlight">
+      x' = −(−2) = <span class="green">2</span><br>
+      y' = −(6) = <span class="green">-6</span>
+      <div class="coord-line" style="margin-top:10px">
+        <span class="coord-orig">D(6, -2)</span>
+        <span class="coord-arrow">→ y=−x →</span>
+        <span class="coord-new">D'(2, -6)</span>
+      </div>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: D'(2, -6)</span></div>
+  </div>
+</div>
+
+<!-- Soal 37 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 37</span>
+    <span class="soal-title">Rotasi 90° CCW — Titik E(-4, 8)</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 E(-4, 8) dirotasi 90° berlawanan arah jarum jam (CCW), pusat O(0,0). Bayangannya?</div>
+    <div class="step-box">
+      <div class="formula">Rotasi 90° CCW dengan pusat O:
+(x, y) → (−y, x)</div>
+    </div>
+    <div class="step-box highlight">
+      x' = −y = −(8) = <span class="green">−8</span><br>
+      y' = x = −4 = <span class="green">−4</span>
+      <div class="coord-line" style="margin-top:10px">
+        <span class="coord-orig">E(-4, 8)</span>
+        <span class="coord-arrow">→ 90° CCW →</span>
+        <span class="coord-new">E'(-8, -4)</span>
+      </div>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: E'(-8, -4)</span></div>
+    <div class="tip-box"><strong>💡 Hafalan mudah:</strong><br>
+    90° CCW: (x,y) → (−y, x) [negatif y dulu]<br>
+    90° CW: (x,y) → (y, −x) [negatif x dulu]<br>
+    180°: (x,y) → (−x, −y) [keduanya negatif]</div>
+  </div>
+</div>
+
+<!-- Soal 38 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 38</span>
+    <span class="soal-title">Rotasi 180° dengan Pusat P(1,2)</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 F(9, 1) diputar 180° terhadap pusat P(1, 2). Koordinat bayangan F'?</div>
+    <div class="step-box">
+      <div class="formula">Rotasi 180° dengan pusat P(a, b):
+x' = 2a − x
+y' = 2b − y</div>
+    </div>
+    <div class="step-label">📌 Hitung</div>
+    <div class="step-box highlight">
+      a = 1, b = 2, x = 9, y = 1<br><br>
+      x' = 2(1) − 9 = 2 − 9 = <span class="green">−7</span><br>
+      y' = 2(2) − 1 = 4 − 1 = <span class="green">3</span>
+      <div class="coord-line" style="margin-top:10px">
+        <span class="coord-orig">F(9, 1)</span>
+        <span class="coord-arrow">→ 180° P(1,2) →</span>
+        <span class="coord-new">F'(-7, 3)</span>
+      </div>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: F'(-7, 3)</span></div>
+  </div>
+</div>
+
+<!-- Soal 39 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 39</span>
+    <span class="soal-title">Dilatasi Pusat O, Skala 2</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 G(7, -4) didilatasi dengan pusat O(0,0) dan faktor skala k = 2. Bayangannya?</div>
+    <div class="step-box">
+      <div class="formula">Dilatasi pusat O(0,0), skala k:
+x' = k · x
+y' = k · y</div>
+    </div>
+    <div class="step-box highlight">
+      x' = 2 × 7 = <span class="green">14</span><br>
+      y' = 2 × (−4) = <span class="green">−8</span>
+      <div class="coord-line" style="margin-top:10px">
+        <span class="coord-orig">G(7, -4)</span>
+        <span class="coord-arrow">→ dilatasi k=2 →</span>
+        <span class="coord-new">G'(14, -8)</span>
+      </div>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: G'(14, -8)</span></div>
+    <div class="tip-box"><strong>💡 Arti dilatasi k=2:</strong> Jarak titik dari pusat diperbesar 2 kali. Jika k antara 0 dan 1, titik mendekat ke pusat.</div>
+  </div>
+</div>
+
+<!-- Soal 40 -->
+<div class="soal-card">
+  <div class="soal-header" onclick="toggle(this)">
+    <span class="soal-num">No. 40</span>
+    <span class="soal-title">Dilatasi Pusat P(1,1) — Cari Nilai k</span>
+    <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+  <div class="soal-body">
+    <div class="soal-box">📋 H(k, 3) didilatasi dengan pusat P(1,1) dan skala 2, menghasilkan H'(7, 5). Cari nilai k!</div>
+    <div class="step-box">
+      <div class="formula">Dilatasi pusat P(a,b), skala n:
+x' = a + n(x − a)
+y' = b + n(y − b)</div>
+    </div>
+    <div class="step-label">📌 Gunakan koordinat y untuk verifikasi dulu</div>
+    <div class="step-box">
+      a=1, b=1, n=2, y=3, y'=5<br>
+      y' = 1 + 2(3 − 1) = 1 + 2(2) = 1 + 4 = 5 ✅ Cocok!
+    </div>
+    <div class="step-label">📌 Gunakan koordinat x untuk cari k</div>
+    <div class="step-box highlight">
+      x' = a + n(x − a)<br>
+      7 = 1 + 2(k − 1)<br>
+      7 − 1 = 2(k − 1)<br>
+      6 = 2(k − 1)<br>
+      k − 1 = 3<br>
+      k = <span class="green"><b>4</b></span>
+    </div>
+    <div class="answer-box"><span class="answer-icon">✅</span><span class="answer-text">Jawaban: k = 4</span></div>
+  </div>
+</div>
+
+</div><!-- end transformasi -->
+
+<!-- ======================== RINGKASAN ======================== -->
+<div class="section" id="tab-ringkasan">
+<h2 class="section-title">📋 Ringkasan Rumus Penting</h2>
+
+<div class="summary-grid">
+  <div class="summary-item">
+    <h4>🔢 Matriks Dasar</h4>
+    <div class="formula">Elemen: aᵢⱼ = baris i, kolom j
+Ordo: m × n (m baris, n kolom)
+A = B jika semua aᵢⱼ = bᵢⱼ</div>
+  </div>
+  <div class="summary-item">
+    <h4>➕ Operasi Matriks</h4>
+    <div class="formula">+/- : syarat ordo sama
+× : syarat kolom A = baris B
+Hasil P(m×n) × Q(n×p) = m×p
+Transpose: tukar baris ↔ kolom</div>
+  </div>
+  <div class="summary-item">
+    <h4>📐 Determinan 2×2</h4>
+    <div class="formula">[a b]
+[c d]
+det = ad − bc</div>
+  </div>
+  <div class="summary-item">
+    <h4>🔄 Invers 2×2</h4>
+    <div class="formula">A⁻¹ = (1/det) × [d, -b | -c, a]
+Langkah: tukar a↔d, negasi b&c,
+bagi semua dengan det</div>
+  </div>
+  <div class="summary-item">
+    <h4>🧠 Implikasi p→q</h4>
+    <div class="formula">Konvers:       q → p
+Invers:        ~p → ~q
+Kontraposisi:  ~q → ~p
+Negasi:        p ∧ ~q
+Ekuivalen: imp ↔ kontraposisi</div>
+  </div>
+  <div class="summary-item">
+    <h4>🔗 Penarikan Kesimpulan</h4>
+    <div class="formula">Modus Ponens:
+  p→q, p  ∴ q
+
+Modus Tollens:
+  p→q, ~q  ∴ ~p
+
+Silogisme:
+  p→q, q→r  ∴ p→r</div>
+  </div>
+  <div class="summary-item">
+    <h4>🔢 Negasi Kuantor</h4>
+    <div class="formula">~(Semua P)    = Ada yang ~P
+~(Ada P)      = Semua ~P
+~(p ∧ q)      = ~p ∨ ~q
+~(p ∨ q)      = ~p ∧ ~q</div>
+  </div>
+  <div class="summary-item">
+    <h4>📍 Translasi T(a,b)</h4>
+    <div class="formula">(x,y) → (x+a, y+b)
+Balik: (x,y) = (x'−a, y'−b)</div>
+  </div>
+  <div class="summary-item">
+    <h4>🪞 Refleksi</h4>
+    <div class="formula">Sumbu X:  (x, −y)
+Sumbu Y:  (−x, y)
+y = c:    (x, 2c−y)
+x = c:    (2c−x, y)
+y = x:    (y, x)
+y = −x:   (−y, −x)</div>
+  </div>
+  <div class="summary-item">
+    <h4>🔁 Rotasi (Pusat O)</h4>
+    <div class="formula">90° CCW: (−y, x)
+90° CW:  (y, −x)
+180°:    (−x, −y)</div>
+  </div>
+  <div class="summary-item">
+    <h4>🔁 Rotasi Pusat P(a,b)</h4>
+    <div class="formula">180°:
+x' = 2a − x
+y' = 2b − y</div>
+  </div>
+  <div class="summary-item">
+    <h4>🔍 Dilatasi</h4>
+    <div class="formula">Pusat O:
+x' = kx,  y' = ky
+
+Pusat P(a,b):
+x' = a + k(x−a)
+y' = b + k(y−b)</div>
+  </div>
+</div>
+
+</div><!-- end ringkasan -->
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function toggle(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>
