@@ -80,6 +80,42 @@
     box-shadow: 0 4px 20px rgba(0,0,0,0.35);
   }
 
+  /* CBT warning overlay */
+  .cbt-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.6);
+    z-index: 1200;
+    padding: 20px;
+  }
+  .cbt-box {
+    background: linear-gradient(180deg, var(--surface) 0%, #0f1116 100%);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 18px;
+    border-radius: 12px;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  }
+  .cbt-box h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .cbt-toast {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    background: rgba(0,0,0,0.6);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.04);
+    display: none;
+    z-index: 1250;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
 
   /* TABS */
   .tab-bar {
@@ -377,6 +413,51 @@
   <button class="tab-btn" onclick="showTab('transformasi')">📍 Transformasi (31–40)</button>
   <button class="tab-btn" onclick="showTab('ringkasan')">📋 Ringkasan Rumus</button>
 </div>
+
+<!-- CBT Warning Overlay -->
+<div id="cbt-overlay" class="cbt-overlay" role="dialog" aria-hidden="true">
+  <div class="cbt-box">
+    <h3 id="cbt-title">Peringatan Pelanggaran</h3>
+    <p id="cbt-msg">Anda meninggalkan jendela ujian.</p>
+    <p style="margin-top:8px; font-size:.9rem; color:var(--text2)">Pelanggaran: <span id="cbt-count">0</span></p>
+    <div style="margin-top:12px; text-align:right;">
+      <button onclick="document.getElementById('cbt-overlay').style.display='none'; document.getElementById('cbt-overlay').setAttribute('aria-hidden','true')" class="tab-btn">Lanjutkan</button>
+    </div>
+  </div>
+</div>
+<div id="cbt-toast" class="cbt-toast" aria-hidden="true"></div>
+
+<script>
+  (function(){
+    var violations = 0;
+    var overlay = null;
+    var toast = null;
+    function showOverlay(reason){
+      violations++;
+      overlay = overlay || document.getElementById('cbt-overlay');
+      toast = toast || document.getElementById('cbt-toast');
+      if(!overlay || !toast) return;
+      document.getElementById('cbt-msg').textContent = reason;
+      document.getElementById('cbt-count').textContent = violations;
+      overlay.style.display = 'flex';
+      overlay.setAttribute('aria-hidden','false');
+      toast.textContent = 'Peringatan: '+reason+' (pelanggaran '+violations+')';
+      toast.style.display = 'block';
+      toast.setAttribute('aria-hidden','false');
+      setTimeout(function(){ toast.style.display = 'none'; toast.setAttribute('aria-hidden','true'); }, 4000);
+      console.warn('[CBT] '+reason+' — total:', violations);
+    }
+    function onVisibility(){ if(document.hidden) showOverlay('Tab tidak aktif (beralih tab)'); }
+    function onBlur(){ showOverlay('Jendela kehilangan fokus (blur)'); }
+    function onFullscreen(){ if(!document.fullscreenElement) showOverlay('Keluar mode layar penuh'); }
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('blur', onBlur);
+    window.addEventListener('focus', function(){ /* pengguna kembali */ });
+    document.addEventListener('fullscreenchange', onFullscreen);
+    // Optional: warn on page unload if there were violations
+    window.addEventListener('beforeunload', function(e){ if(violations>0){ e.preventDefault(); e.returnValue = ''; } });
+  })();
+</script>
 
 <script>
   (function() {
